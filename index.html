@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>LoanWise - EMI Calculator</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav class="navbar">
+
+    <div class="logo">LoanWise</div>
+
+    <ul class="nav-links">
+      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#loanTypes">Loan Types</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Smart EMI & Loan Planning Calculator</h1>
+
+      <p>
+        Calculate your monthly EMI, total interest,
+        repayment amount and loan insights instantly.
+      </p>
+
+      <a href="#calculator" class="hero-btn">
+        Calculate EMI
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- LOAN TYPES -->
+
+  <section class="loan-types" id="loanTypes">
+
+    <h2 class="section-title">Choose Your Loan Type</h2>
+
+    <div class="loan-cards">
+
+      <div class="loan-card"
+        onclick="selectLoanType('Home Loan',7.5,20,'home-theme')">
+
+        <h3>🏠 Home Loan</h3>
+
+        <p>
+          Ideal for buying your dream home with affordable EMIs.
+        </p>
+
+      </div>
+
+      <div class="loan-card"
+        onclick="selectLoanType('Car Loan',9,7,'car-theme')">
+
+        <h3>🚗 Car Loan</h3>
+
+        <p>
+          Finance your new vehicle with flexible repayment plans.
+        </p>
+
+      </div>
+
+      <div class="loan-card"
+        onclick="selectLoanType('Education Loan',6.5,10,'education-theme')">
+
+        <h3>🎓 Education Loan</h3>
+
+        <p>
+          Support your higher studies with low interest financing.
+        </p>
+
+      </div>
+
+      <div class="loan-card"
+        onclick="selectLoanType('Personal Loan',12,5,'personal-theme')">
+
+        <h3>💳 Personal Loan</h3>
+
+        <p>
+          Instant funds for personal expenses and emergencies.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CALCULATOR -->
+
+  <section class="calculator-section" id="calculator">
+
+    <h2 class="section-title">EMI Calculator</h2>
+
+    <p class="section-subtitle">
+      Instantly calculate your loan EMI and repayment details
+    </p>
+
+    <div class="calculator-container">
+
+      <!-- LEFT -->
+
+      <div>
+
+        <div class="input-group">
+
+          <label>Loan Type</label>
+
+          <select id="loanType">
+            <option>Home Loan</option>
+            <option>Car Loan</option>
+            <option>Education Loan</option>
+            <option>Personal Loan</option>
+          </select>
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Loan Amount (₹)</label>
+
+          <input type="number"
+            id="loanAmount"
+            placeholder="Enter Loan Amount">
+
+          <input type="range"
+            min="0"
+            max="5000000"
+            value="0"
+            class="slider"
+            id="loanSlider">
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Interest Rate (%)</label>
+
+          <input type="number"
+            id="interestRate"
+            placeholder="Enter Interest Rate">
+
+          <input type="range"
+            min="0"
+            max="20"
+            step="0.1"
+            value="0"
+            class="slider"
+            id="interestSlider">
+
+        </div>
+
+        <div class="input-group">
+
+          <label>Loan Tenure (Years)</label>
+
+          <input type="number"
+            id="loanTenure"
+            placeholder="Enter Loan Tenure">
+
+          <input type="range"
+            min="0"
+            max="30"
+            value="0"
+            class="slider"
+            id="tenureSlider">
+
+        </div>
+
+        <div class="btn-group">
+
+          <button class="btn calculate-btn"
+            onclick="calculateEMI()">
+
+            Calculate EMI
+
+          </button>
+
+          <button class="btn reset-btn"
+            onclick="resetFields()">
+
+            Reset
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+
+      <div>
+
+        <div class="results">
+
+          <div class="result-card">
+            <h4>Monthly EMI</h4>
+            <p id="emi">₹ 0</p>
+          </div>
+
+          <div class="result-card">
+            <h4>Total Interest</h4>
+            <p id="interest">₹ 0</p>
+          </div>
+
+          <div class="result-card">
+            <h4>Total Payment</h4>
+            <p id="payment">₹ 0</p>
+          </div>
+
+          <div class="result-card">
+            <h4>Interest %</h4>
+            <p id="interestPercent">0%</p>
+          </div>
+
+        </div>
+
+        <div class="chart-section">
+
+          <canvas id="loanChart"></canvas>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TABLE -->
+
+  <section class="table-section">
+
+    <h2 class="section-title">Amortization Schedule</h2>
+
+    <p class="section-subtitle">
+      Monthly repayment breakdown
+    </p>
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+
+          <tr>
+            <th>Month</th>
+            <th>EMI</th>
+            <th>Principal</th>
+            <th>Interest</th>
+            <th>Balance</th>
+          </tr>
+
+        </thead>
+
+        <tbody id="tableBody"></tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+  <!-- FEATURES -->
+
+  <section class="features" id="features">
+
+    <h2 class="section-title">Key Features</h2>
+
+    <div class="feature-grid">
+
+      <div class="feature-card">
+        <h3>Accurate EMI Formula</h3>
+        <p>Uses banking standard EMI formula.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Interactive Sliders</h3>
+        <p>Real-time adjustments for instant calculation.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Loan Analytics</h3>
+        <p>Pie chart visualization for loan breakdown.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Amortization Schedule</h3>
+        <p>Detailed month-by-month repayment insights.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <h2 class="section-title">About LoanWise</h2>
+
+    <p class="about-text">
+      LoanWise is a professional EMI planning platform
+      designed for smart financial decision-making.
+    </p>
+
+  </section>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
